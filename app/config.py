@@ -94,9 +94,12 @@ class Config:
     mt_backend: str = "openai"
 
     # ---------- 免 Key 在线翻译（mt_backend="free"） ----------
-    # 候选顺序，前一个失败自动换下一个
+    # 候选顺序，前一个失败自动换下一个。
+    # bilibili 排第一：B站 Index-Translate（35B）译文质量最好、约 0.8s，
+    # 且不需要任何 key；mymemory 作为第二兜底。
     free_mt_order: list[str] = field(
-        default_factory=lambda: ["mymemory", "lingva", "libre", "microsoft", "google"])
+        default_factory=lambda: ["bilibili", "mymemory", "lingva", "libre",
+                                 "microsoft", "google"])
     # 单个请求超时（秒）。给短一些，失败就换源，别拖住实时链路
     free_mt_timeout: float = 3.0
     # 整句翻译的总预算（秒）：超了就放弃本句、退回原文，避免字幕滞后太久

@@ -87,6 +87,49 @@ def _looks_untranslated(src: str, out: str) -> bool:
     return False
 
 
+def _tr_bilibili(text: str, timeout: float) -> str:
+    """B 站 Index-Translate 免费公网 API（OpenAI 兼容格式）。
+
+    官方开源了 Index-Translate 翻译模型家族并开放免费公网 API，
+    不需要申请 key（上游不校验，随便填一个即可）。
+
+    两个必须注意的点（实测踩过）：
+    1. **必须带 `chat_template_kwargs.enable_thinking=False`**，
+       否则模型输出的是思维链推理文字而不是译文。
+    2. **必须明确告诉它「翻译成中文」**。只把英文丢进去，它会把
+       内容当成聊天并反问你（实测返回了 "It sounds like you're
+       summarizing a system..."）。用 system 提示最稳、也最快。
+
+    实测速度 0.65~1.1s，译文质量明显优于 MyMemory。
+    """
+    url = "https://index-translate.bilibili.com/v1/chat/completions"
+    body = {
+        "model": "Index-Translate-35B-A3B",
+        "messages": [
+            {"role": "system",
+             "content": "你是翻译引擎。把用户给的英文翻译成简体中文，"
+                        "只输出译文，不要任何解释。"},
+            {"role": "user", "content": text},
+        ],
+        "temperature": 0,
+        "max_tokens": 512,
+        "chat_template_kwargs": {"enable_thinking": False},
+    }
+    data = json.dumps(body).encode("utf-8")
+    req = urllib.request.Request(url, data=data, method="POST", headers={
+        "Content-Type": "application/json",
+        "User-Agent": _UA,
+        "Authorization": "Bearer index",   # 上游不校验，占位即可
+        "Accept": "application/json",
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        d = json.loads(r.read().decode("utf-8", errors="replace"))
+    choices = d.get("choices") or []
+    msg = (choices[0].get("message") or {}) if choices else {}
+    out = msg.get("content") or ""
+    return out.strip()
+
+
 def _tr_mymemory(text: str, timeout: float) -> str:
     """MyMemory 官方免费 API。匿名 5000 字符/天，填邮箱 50000。
     限制：单次 q 最多 500 字节，超了要分段（这里由调用方保证句子不长）。
@@ -167,6 +210,7 @@ def _tr_libretranslate(text: str, timeout: float) -> str:
 
 # id -> (显示名, 函数, 是否默认启用)
 PROVIDERS: dict[str, tuple[str, object, bool]] = {
+    "bilibili": ("B站 Index-Translate（免费 35B）", _tr_bilibili, True),
     "mymemory": ("MyMemory（官方免费 API）", _tr_mymemory, True),
     "lingva": ("Lingva（Google 代理）", _tr_lingva, False),
     "libre": ("LibreTranslate（公共实例）", _tr_libretranslate, False),

@@ -123,7 +123,8 @@ python main.py --batch "D:\videos" --recursive
 | 免 Key | `--mt free` | **什么都不用配** | 1–4s | 中上 |
 
 **推荐**：先试 `--mt free`，不用配任何东西、启动快、质量比本地好。
-但它依赖公开接口（目前只有 MyMemory 稳定可用），网络不好时会退回原文。
+内部按顺序降级：**B站 Index-Translate（35B，质量最好、约 0.6s）→ MyMemory → 其他**，
+某个源挂了自动换下一个，网络全挂时退回英文原文。
 
 配大模型见 [`docs/详细说明.md`](docs/详细说明.md#翻译后端本地--大模型--免-key-在线)。
 
@@ -190,7 +191,7 @@ live_translate/
 - **识别**：`faster-whisper`（whisper-base-en，int8 量化），单句约 700ms
 - **断句**：能量 VAD，自适应噪声底，静音 300ms 判定句子结束
 - **延迟构成**：VAD 300ms + 识别 700ms ≈ **1.0 秒**
-- **翻译**：opus-mt-en-zh（本地）/ OpenAI 协议 / MyMemory（免 Key）
+- **翻译**：opus-mt-en-zh（本地）/ OpenAI 协议 / B站 Index-Translate + MyMemory（免 Key）
 
 详细设计取舍见 [`docs/详细说明.md`](docs/详细说明.md)。
 
