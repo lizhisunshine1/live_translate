@@ -37,7 +37,8 @@ def main() -> int:
     print("=" * 60)
     print("实时中文字幕 · 一键体检")
     print("=" * 60)
-    print("提示：默认检查「系统声音」；检查麦克风请用  python tools/diagnose.py mic")
+    print("提示：默认同时检查系统声音和麦克风；"
+          "只看一种用 python tools/diagnose.py mic 或 loopback")
 
     # ---------------- 1. 依赖 ----------------
     section("1. 运行环境")
@@ -82,7 +83,9 @@ def main() -> int:
     # ---------------- 3. 采集设备 ----------------
     src = getattr(cfg, "audio_source", "loopback")
     is_mic = src == "mic"
-    section(f"3. 采集设备（{'真实麦克风' if is_mic else '系统声音回环'}）")
+    _title = {"mic": "真实麦克风", "both": "系统声音 + 麦克风"}.get(
+        src, "系统声音回环")
+    section(f"3. 采集设备（{_title}）")
     try:
         from app.audio_capture import list_input_devices
         devs = list_input_devices(src)
