@@ -168,7 +168,10 @@ class AudioCapture(threading.Thread):
         # 麦克风信噪比差、语音中夹着大量弱帧，用回环的 420ms 会频繁误断句
         # （实测一句话被切成 1.09s + 0.83s 两段）。所以麦克风模式用更长的
         # 静音判定，容忍词间停顿。
-        is_mic = getattr(cfg, "audio_source", SOURCE_LOOPBACK) == SOURCE_MIC
+        # 注意：both 模式也包含麦克风，同样要用这套更宽松的参数，
+        # 否则说话时会被频繁切断（原来只判断 == SOURCE_MIC，漏了 both）。
+        is_mic = getattr(cfg, "audio_source", SOURCE_LOOPBACK) in (
+            SOURCE_MIC, SOURCE_BOTH)
         silence_ms = cfg.vad_silence_ms + (260 if is_mic else 0)
         self.silence_blocks = max(1, int(round(silence_ms / self.block_ms)))
         # 麦克风模式下「最长句」要短一些：口语往往连着说很久，
@@ -212,20 +215,27 @@ class AudioCapture(threading.Thread):
             self._noise_floor = float(np.percentile(np.fromiter(self._noise_hist, dtype=np.float32), 25))
         # 麦克风的底噪常常低于 1e-4（实测 2.3e-4 已算安静环境，
         # 但有些声卡更低），下限压到 1e-5 以免阈值被抬高。
-        floor = 1.0e-5 if getattr(self.cfg, "audio_source",
-                                  SOURCE_LOOPBACK) == SOURCE_MIC else 1.0e-4
+        # both 模式含麦克风，同样要压低下限。
+        _src = getattr(self.cfg, "audio_source", SOURCE_LOOPBACK)
+        floor = 1.0e-6 if _src in (SOURCE_MIC, SOURCE_BOTH) else 1.0e-4
         self._noise_floor = max(self._noise_floor, floor)
 
     def _thresholds(self):
         nf = self._noise_floor
-        # 麦克风的动态范围比系统回环小得多：真实说话的 RMS 常在 0.005~0.05，
-        # 而环境底噪可能只有 1e-5。用回环那套「噪声底×倍数 + 固定偏移」会把
-        # 阈值顶到 0.0018 以上，轻声说话直接触发不了（实测麦克风语音峰值
-        # 仅 0.0098，中位数 1.9e-5）。
-        # 所以麦克风模式改用「更小的倍数 + 更小的固定偏移」。
-        if getattr(self.cfg, "audio_source", SOURCE_LOOPBACK) == SOURCE_MIC:
-            start = max(nf * self.cfg.vad_start_ratio, nf + 0.0002)
-            end = max(nf * self.cfg.vad_end_ratio, nf + 0.0001)
+        # 阈值必须只用「噪声底 × 倍数」，**不能加固定偏移**。
+        #
+        # 踩坑记录：早期这里写的是 max(nf*ratio, nf+0.0002)。加了固定偏移后，
+        # 一旦麦克风增益放大到几百倍，这个偏移也被同步放大，
+        # 导致阈值远高于底噪、说话触发不了；反过来若偏移太小，
+        # 底噪放大后又超阈值乱触发。
+        #
+        # 正确做法：纯倍数。麦克风那一侧已经做了「跨块慢速自适应增益」，
+        # 语音和底噪的放大倍数相同，比值不变，所以纯倍数就能准确区分。
+        _src = getattr(self.cfg, "audio_source", SOURCE_LOOPBACK)
+        if _src in (SOURCE_MIC, SOURCE_BOTH):
+            # 麦克风动态范围小，倍数给宽一点（底噪 25 分位 → 语音通常 ≥ 5 倍）
+            start = nf * max(3.0, self.cfg.vad_start_ratio)
+            end = nf * max(2.0, self.cfg.vad_end_ratio)
             return start, end
         start = max(nf * self.cfg.vad_start_ratio, nf + 0.0016)
         end = max(nf * self.cfg.vad_end_ratio, nf + 0.0010)
@@ -343,18 +353,39 @@ class AudioCapture(threading.Thread):
     def _norm_for_mix(self, x: np.ndarray, is_mic: bool) -> np.ndarray:
         """把一路信号调到适合混音的量级。
 
-        麦克风实测电平比系统声音小 1~2 个数量级（峰值 0.01 vs 0.8），
-        不归一化的话混音里麦克风等于不存在。这里用滑动峰值做温和归一。
+        麦克风实测电平比系统声音小 1~3 个数量级。实测这台机器的内置阵列麦
+        说话峰值仅 0.000027（几乎等于静音），必须大幅放大才能进 VAD。
+
+        **关键：不能用「每块独立归一」**（早期实现就是这么写的，有严重问题）：
+        按块归一 = 每块都拉到固定峰值，那么「只有底噪的块」也会被放大到
+        阈值以上，VAD 会不停误触发，产生大量垃圾字幕（实测噪声底被自己
+        抬到 0.0031，永远等于阈值，反复触发）。
+
+        正确做法：用**跨块的慢速自适应增益**。持续跟踪该路的近期电平，
+        增益只在缓慢变化，这样底噪块和语音块被放大的倍数相同，
+        信噪比保持不变，VAD 才能正常区分两者。
         """
         if x is None or len(x) == 0:
             return np.zeros(self.block, dtype=np.float32)
-        p = float(np.max(np.abs(x))) + 1e-9
-        if is_mic:
-            # 麦克风目标峰值 0.35，最多放大 60 倍
-            g = min(0.35 / p, 60.0) if p < 0.3 else 1.0
+        if not is_mic:
+            p = float(np.max(np.abs(x))) + 1e-9
+            return np.clip(x * (1.0 if p <= 0.9 else 0.9 / p), -1.0, 1.0)
+
+        # 麦克风：估计近期「说话峰值」的滑动最大值（缓慢本身即抗突发噪声）
+        blk_peak = float(np.max(np.abs(x)))
+        g0 = getattr(self, "_mic_gain", None)
+        if g0 is None:
+            # 初值：按第一块估算，并限制在 [1, 500]
+            g0 = min(0.35 / max(blk_peak, 1e-9), 500.0)
+            self._mic_gain = g0
+        # 只在该块明显比历史更响时才调低增益（防削波），
+        # 调高则非常缓慢（每秒最多约 1.3 倍），避免把静音段放大成噪声。
+        target = min(0.35 / max(blk_peak, 1e-9), 500.0)
+        if target < g0:
+            self._mic_gain = g0 * 0.7 + target * 0.3      # 快速降，防削波
         else:
-            g = 1.0 if p <= 0.9 else 0.9 / p
-        return np.clip(x * g, -1.0, 1.0)
+            self._mic_gain = g0 * 0.98 + target * 0.02    # 极慢升
+        return np.clip(x * self._mic_gain, -1.0, 1.0)
 
     def _status(self, msg: str):
         if self.on_status:

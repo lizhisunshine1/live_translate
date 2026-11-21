@@ -211,8 +211,15 @@ class Config:
 
     # ---------- 按日期归档 ----------
     # 归档根目录：每条记录会在 <archive_dir>/YYYY-MM-DD/ 下保存
+    # （人工可读的 txt + wav + md 文稿）
     # 原始音频 + 英文原文 + 中文译文。设为 None 或空字符串则不归档。
     archive_dir: str | None = os.path.join(ROOT_DIR, "recordings")
+    # 结构化记录目录（JSONL 按天 + vocab.json 生词本）。
+    # 给「记录浏览窗口」读取用；和上面的 archive_dir 并存：
+    # archive 面向人翻文件夹，records 面向窗口检索。
+    records_dir: str | None = os.path.join(ROOT_DIR, "records")
+    # 是否在悬浮窗右上角显示「记录」按钮
+    show_record_btn: bool = True
     # 是否保存原始音频（WAV, 16k mono）
     archive_audio: bool = True
     # 是否保存逐条文本（每条一个 txt）

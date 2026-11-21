@@ -366,6 +366,26 @@ def run_gui(cfg: Config):
             pass
 
     ov.quit_app = quit_app
+
+    # 记录窗口：点击悬浮窗右上角的小按钮打开。
+    # 延迟到第一次点击才创建（构造窗口要读磁盘、建控件，不拖慢启动）。
+    _rec_win = {"obj": None}
+    _dict = {"obj": None}
+
+    def show_records():
+        if pipeline.records is None:
+            ov.push("记录功能未启用（records_dir 为空）", "")
+            return
+        from app.records_ui import RecordsWindow
+        from app.dict import Dictionary
+        if _dict["obj"] is None:
+            _dict["obj"] = Dictionary(log=print if cfg.verbose else None)
+        inst = RecordsWindow.open(
+            root, pipeline.records, pipeline.vocab, _dict["obj"],
+            log=print if cfg.verbose else None)
+        _rec_win["obj"] = inst
+
+    ov.show_records = show_records
     ov.toggle_english = lambda: (
         setattr(cfg, "font_size_en",
                 0 if cfg.font_size_en > 0 else max(11, int(cfg.font_size_zh * 0.77))),

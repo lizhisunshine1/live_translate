@@ -99,6 +99,21 @@ class Pipeline:
                 save_audio=cfg.archive_audio, save_lines=cfg.archive_lines,
                 log=self.log,
             )
+        # 结构化记录 + 生词本（给「记录浏览窗口」用）。
+        # 存到 <records_dir>/ 下，默认就是项目目录里的 records/。
+        self.records = None
+        self.vocab = None
+        _rd = getattr(cfg, "records_dir", None)
+        if _rd:
+            try:
+                from .records import RecordStore, VocabStore
+                self.records = RecordStore(_rd, log=self.log)
+                self.vocab = VocabStore(_rd, log=self.log)
+            except Exception as e:
+                self.log(f"[记录] 初始化失败: {e}")
+                self.records = None
+                self.vocab = None
+
         # 两个模型都就绪的信号
         self._ready = threading.Event()
 
@@ -523,6 +538,13 @@ class Pipeline:
                 # 按日期归档：音频 + 英文原文 + 中文译文放进同一天的目录
                 if self.archive is not None:
                     self.archive.save(en, zh, audio)
+                # 结构化记录（给「记录浏览窗口」用）。和上面的人工可读归档
+                # 并存不冲突：archive 面向翻文件夹，records 面向窗口检索。
+                if getattr(self, "records", None) is not None:
+                    try:
+                        self.records.add(en, zh)
+                    except Exception as e:
+                        self.log(f"[记录] 写入失败: {e}")
 
     # ------------------------------------------------------------ 降级
     def _degrade_to_local(self):

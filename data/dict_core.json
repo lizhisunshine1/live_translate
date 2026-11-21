@@ -1,0 +1,2368 @@
+{
+ "actually": {
+  "defs": [
+   "实际上"
+  ],
+  "phonetic": "ˈæktʃuəli",
+  "pos": "adv."
+ },
+ "add": {
+  "defs": [
+   "添加"
+  ],
+  "phonetic": "æd",
+  "pos": "v."
+ },
+ "admit": {
+  "defs": [
+   "承认；允许进入"
+  ],
+  "phonetic": "ədˈmɪt",
+  "pos": "v."
+ },
+ "advantage": {
+  "defs": [
+   "优势"
+  ],
+  "phonetic": "ədˈvæntɪdʒ",
+  "pos": "n."
+ },
+ "agree": {
+  "defs": [
+   "同意"
+  ],
+  "phonetic": "əˈɡriː",
+  "pos": "v."
+ },
+ "allow": {
+  "defs": [
+   "允许"
+  ],
+  "phonetic": "əˈlaʊ",
+  "pos": "v."
+ },
+ "already": {
+  "defs": [
+   "已经"
+  ],
+  "phonetic": "ɔːlˈredi",
+  "pos": "adv."
+ },
+ "amazing": {
+  "defs": [
+   "令人惊叹的"
+  ],
+  "phonetic": "əˈmeɪzɪŋ",
+  "pos": "adj."
+ },
+ "angry": {
+  "defs": [
+   "生气的"
+  ],
+  "phonetic": "ˈæŋɡri",
+  "pos": "adj."
+ },
+ "annoyed": {
+  "defs": [
+   "恼火的"
+  ],
+  "phonetic": "əˈnɔɪd",
+  "pos": "adj."
+ },
+ "anxious": {
+  "defs": [
+   "焦虑的；担心的"
+  ],
+  "phonetic": "ˈæŋkʃəs",
+  "pos": "adj."
+ },
+ "anymore": {
+  "defs": [
+   "不再"
+  ],
+  "phonetic": "ˌeniˈmɔːr",
+  "pos": "adv."
+ },
+ "anyway": {
+  "defs": [
+   "不管怎样"
+  ],
+  "phonetic": "ˈeniweɪ",
+  "pos": "adv."
+ },
+ "apartment": {
+  "defs": [
+   "公寓"
+  ],
+  "phonetic": "əˈpɑːrtmənt",
+  "pos": "n."
+ },
+ "apologize": {
+  "defs": [
+   "道歉"
+  ],
+  "phonetic": "əˈpɑːlədʒaɪz",
+  "pos": "v."
+ },
+ "apparently": {
+  "defs": [
+   "显然"
+  ],
+  "phonetic": "əˈpærəntli",
+  "pos": "adv."
+ },
+ "appear": {
+  "defs": [
+   "出现；似乎"
+  ],
+  "phonetic": "əˈpɪr",
+  "pos": "v."
+ },
+ "ask": {
+  "defs": [
+   "问；要求"
+  ],
+  "phonetic": "æsk",
+  "pos": "v."
+ },
+ "assume": {
+  "defs": [
+   "假设"
+  ],
+  "phonetic": "əˈsuːm",
+  "pos": "v."
+ },
+ "attitude": {
+  "defs": [
+   "态度"
+  ],
+  "phonetic": "ˈætɪtuːd",
+  "pos": "n."
+ },
+ "awesome": {
+  "defs": [
+   "很棒的"
+  ],
+  "phonetic": "ˈɔːsəm",
+  "pos": "adj."
+ },
+ "awkward": {
+  "defs": [
+   "尴尬的；笨拙的"
+  ],
+  "phonetic": "ˈɔːkwərd",
+  "pos": "adj."
+ },
+ "bad": {
+  "defs": [
+   "坏的"
+  ],
+  "phonetic": "bæd",
+  "pos": "adj."
+ },
+ "basically": {
+  "defs": [
+   "基本上"
+  ],
+  "phonetic": "ˈbeɪsɪkli",
+  "pos": "adv."
+ },
+ "bathroom": {
+  "defs": [
+   "浴室"
+  ],
+  "phonetic": "ˈbæθruːm",
+  "pos": "n."
+ },
+ "begin": {
+  "defs": [
+   "开始"
+  ],
+  "phonetic": "bɪˈɡɪn",
+  "pos": "v."
+ },
+ "behavior": {
+  "defs": [
+   "行为"
+  ],
+  "phonetic": "bɪˈheɪvjər",
+  "pos": "n."
+ },
+ "believe": {
+  "defs": [
+   "相信"
+  ],
+  "phonetic": "bɪˈliːv",
+  "pos": "v."
+ },
+ "benefit": {
+  "defs": [
+   "好处；受益"
+  ],
+  "phonetic": "ˈbenɪfɪt",
+  "pos": "n./v."
+ },
+ "besides": {
+  "defs": [
+   "此外"
+  ],
+  "phonetic": "bɪˈsaɪdz",
+  "pos": "adv."
+ },
+ "big": {
+  "defs": [
+   "大的"
+  ],
+  "phonetic": "bɪɡ",
+  "pos": "adj."
+ },
+ "blame": {
+  "defs": [
+   "责备；归咎"
+  ],
+  "phonetic": "bleɪm",
+  "pos": "v./n."
+ },
+ "blanket": {
+  "defs": [
+   "毯子"
+  ],
+  "phonetic": "ˈblæŋkɪt",
+  "pos": "n."
+ },
+ "borrow": {
+  "defs": [
+   "借入"
+  ],
+  "phonetic": "ˈbɑːroʊ",
+  "pos": "v."
+ },
+ "bother": {
+  "defs": [
+   "打扰；烦扰"
+  ],
+  "phonetic": "ˈbɑːðər",
+  "pos": "v."
+ },
+ "brave": {
+  "defs": [
+   "勇敢的"
+  ],
+  "phonetic": "breɪv",
+  "pos": "adj."
+ },
+ "break": {
+  "defs": [
+   "打破；休息"
+  ],
+  "phonetic": "breɪk",
+  "pos": "v./n."
+ },
+ "bring": {
+  "defs": [
+   "带来"
+  ],
+  "phonetic": "brɪŋ",
+  "pos": "v."
+ },
+ "buddy": {
+  "defs": [
+   "伙伴；哥们"
+  ],
+  "phonetic": "ˈbʌdi",
+  "pos": "n."
+ },
+ "build": {
+  "defs": [
+   "建造"
+  ],
+  "phonetic": "bɪld",
+  "pos": "v."
+ },
+ "busy": {
+  "defs": [
+   "忙的"
+  ],
+  "phonetic": "ˈbɪzi",
+  "pos": "adj."
+ },
+ "buy": {
+  "defs": [
+   "买"
+  ],
+  "phonetic": "baɪ",
+  "pos": "v."
+ },
+ "cabinet": {
+  "defs": [
+   "橱柜；内阁"
+  ],
+  "phonetic": "ˈkæbɪnət",
+  "pos": "n."
+ },
+ "call": {
+  "defs": [
+   "打电话；叫"
+  ],
+  "phonetic": "kɔːl",
+  "pos": "v./n."
+ },
+ "calm": {
+  "defs": [
+   "冷静的"
+  ],
+  "phonetic": "kɑːm",
+  "pos": "adj."
+ },
+ "carry": {
+  "defs": [
+   "携带"
+  ],
+  "phonetic": "ˈkæri",
+  "pos": "v."
+ },
+ "catch": {
+  "defs": [
+   "抓住；赶上"
+  ],
+  "phonetic": "kætʃ",
+  "pos": "v."
+ },
+ "cause": {
+  "defs": [
+   "导致；原因"
+  ],
+  "phonetic": "kɔːz",
+  "pos": "v./n."
+ },
+ "celebrate": {
+  "defs": [
+   "庆祝"
+  ],
+  "phonetic": "ˈseləbreɪt",
+  "pos": "v."
+ },
+ "challenge": {
+  "defs": [
+   "挑战"
+  ],
+  "phonetic": "ˈtʃælɪndʒ",
+  "pos": "n./v."
+ },
+ "change": {
+  "defs": [
+   "改变"
+  ],
+  "phonetic": "tʃeɪndʒ",
+  "pos": "v./n."
+ },
+ "choice": {
+  "defs": [
+   "选择"
+  ],
+  "phonetic": "tʃɔɪs",
+  "pos": "n."
+ },
+ "choose": {
+  "defs": [
+   "选择"
+  ],
+  "phonetic": "tʃuːz",
+  "pos": "v."
+ },
+ "colleague": {
+  "defs": [
+   "同事"
+  ],
+  "phonetic": "ˈkɑːliːɡ",
+  "pos": "n."
+ },
+ "come": {
+  "defs": [
+   "来"
+  ],
+  "phonetic": "kʌm",
+  "pos": "v."
+ },
+ "complain": {
+  "defs": [
+   "抱怨"
+  ],
+  "phonetic": "kəmˈpleɪn",
+  "pos": "v."
+ },
+ "confident": {
+  "defs": [
+   "自信的"
+  ],
+  "phonetic": "ˈkɑːnfɪdənt",
+  "pos": "adj."
+ },
+ "confused": {
+  "defs": [
+   "困惑的"
+  ],
+  "phonetic": "kənˈfjuːzd",
+  "pos": "adj."
+ },
+ "consider": {
+  "defs": [
+   "考虑"
+  ],
+  "phonetic": "kənˈsɪdər",
+  "pos": "v."
+ },
+ "continue": {
+  "defs": [
+   "继续"
+  ],
+  "phonetic": "kənˈtɪnjuː",
+  "pos": "v."
+ },
+ "convince": {
+  "defs": [
+   "说服；使信服"
+  ],
+  "phonetic": "kənˈvɪns",
+  "pos": "v."
+ },
+ "couch": {
+  "defs": [
+   "沙发"
+  ],
+  "phonetic": "kaʊtʃ",
+  "pos": "n."
+ },
+ "couple": {
+  "defs": [
+   "一对；夫妻"
+  ],
+  "phonetic": "ˈkʌpəl",
+  "pos": "n."
+ },
+ "cover": {
+  "defs": [
+   "覆盖"
+  ],
+  "phonetic": "ˈkʌvər",
+  "pos": "v."
+ },
+ "crazy": {
+  "defs": [
+   "疯狂的"
+  ],
+  "phonetic": "ˈkreɪzi",
+  "pos": "adj."
+ },
+ "create": {
+  "defs": [
+   "创造"
+  ],
+  "phonetic": "kriˈeɪt",
+  "pos": "v."
+ },
+ "curious": {
+  "defs": [
+   "好奇的"
+  ],
+  "phonetic": "ˈkjʊriəs",
+  "pos": "adj."
+ },
+ "curtain": {
+  "defs": [
+   "窗帘"
+  ],
+  "phonetic": "ˈkɜːrtən",
+  "pos": "n."
+ },
+ "cut": {
+  "defs": [
+   "切"
+  ],
+  "phonetic": "kʌt",
+  "pos": "v."
+ },
+ "cute": {
+  "defs": [
+   "可爱的"
+  ],
+  "phonetic": "kjuːt",
+  "pos": "adj."
+ },
+ "decide": {
+  "defs": [
+   "决定"
+  ],
+  "phonetic": "dɪˈsaɪd",
+  "pos": "v."
+ },
+ "decision": {
+  "defs": [
+   "决定"
+  ],
+  "phonetic": "dɪˈsɪʒən",
+  "pos": "n."
+ },
+ "definitely": {
+  "defs": [
+   "肯定地"
+  ],
+  "phonetic": "ˈdefɪnətli",
+  "pos": "adv."
+ },
+ "deny": {
+  "defs": [
+   "否认"
+  ],
+  "phonetic": "dɪˈnaɪ",
+  "pos": "v."
+ },
+ "desperate": {
+  "defs": [
+   "绝望的；拼命的"
+  ],
+  "phonetic": "ˈdespərət",
+  "pos": "adj."
+ },
+ "develop": {
+  "defs": [
+   "发展；开发"
+  ],
+  "phonetic": "dɪˈveləp",
+  "pos": "v."
+ },
+ "die": {
+  "defs": [
+   "死"
+  ],
+  "phonetic": "daɪ",
+  "pos": "v."
+ },
+ "different": {
+  "defs": [
+   "不同的"
+  ],
+  "phonetic": "ˈdɪfrənt",
+  "pos": "adj."
+ },
+ "disappointed": {
+  "defs": [
+   "失望的"
+  ],
+  "phonetic": "ˌdɪsəˈpɔɪntɪd",
+  "pos": "adj."
+ },
+ "disturb": {
+  "defs": [
+   "打扰"
+  ],
+  "phonetic": "dɪˈstɜːrb",
+  "pos": "v."
+ },
+ "divorce": {
+  "defs": [
+   "离婚"
+  ],
+  "phonetic": "dɪˈvɔːrs",
+  "pos": "n./v."
+ },
+ "draw": {
+  "defs": [
+   "画；拉"
+  ],
+  "phonetic": "drɔː",
+  "pos": "v."
+ },
+ "drawer": {
+  "defs": [
+   "抽屉"
+  ],
+  "phonetic": "drɔːr",
+  "pos": "n."
+ },
+ "early": {
+  "defs": [
+   "早的"
+  ],
+  "phonetic": "ˈɜːrli",
+  "pos": "adj./adv."
+ },
+ "easy": {
+  "defs": [
+   "容易的"
+  ],
+  "phonetic": "ˈiːzi",
+  "pos": "adj."
+ },
+ "eat": {
+  "defs": [
+   "吃"
+  ],
+  "phonetic": "iːt",
+  "pos": "v."
+ },
+ "effect": {
+  "defs": [
+   "影响；效果"
+  ],
+  "phonetic": "ɪˈfekt",
+  "pos": "n."
+ },
+ "effort": {
+  "defs": [
+   "努力"
+  ],
+  "phonetic": "ˈefərt",
+  "pos": "n."
+ },
+ "embarrassed": {
+  "defs": [
+   "尴尬的；难为情的"
+  ],
+  "phonetic": "ɪmˈbærəst",
+  "pos": "adj."
+ },
+ "empty": {
+  "defs": [
+   "空的"
+  ],
+  "phonetic": "ˈempti",
+  "pos": "adj."
+ },
+ "engagement": {
+  "defs": [
+   "订婚；约定"
+  ],
+  "phonetic": "ɪnˈɡeɪdʒmənt",
+  "pos": "n."
+ },
+ "escape": {
+  "defs": [
+   "逃跑；逃脱"
+  ],
+  "phonetic": "ɪˈskeɪp",
+  "pos": "v."
+ },
+ "eventually": {
+  "defs": [
+   "最终"
+  ],
+  "phonetic": "ɪˈventʃuəli",
+  "pos": "adv."
+ },
+ "ex": {
+  "defs": [
+   "前任"
+  ],
+  "phonetic": "eks",
+  "pos": "n."
+ },
+ "exactly": {
+  "defs": [
+   "确切地；正是"
+  ],
+  "phonetic": "ɪɡˈzæktli",
+  "pos": "adv."
+ },
+ "exhausted": {
+  "defs": [
+   "精疲力尽的"
+  ],
+  "phonetic": "ɪɡˈzɔːstɪd",
+  "pos": "adj."
+ },
+ "expect": {
+  "defs": [
+   "期望"
+  ],
+  "phonetic": "ɪkˈspekt",
+  "pos": "v."
+ },
+ "experience": {
+  "defs": [
+   "经验；经历"
+  ],
+  "phonetic": "ɪkˈspɪriəns",
+  "pos": "n."
+ },
+ "explain": {
+  "defs": [
+   "解释"
+  ],
+  "phonetic": "ɪkˈspleɪn",
+  "pos": "v."
+ },
+ "failure": {
+  "defs": [
+   "失败"
+  ],
+  "phonetic": "ˈfeɪljər",
+  "pos": "n."
+ },
+ "fall": {
+  "defs": [
+   "落下；跌倒"
+  ],
+  "phonetic": "fɔːl",
+  "pos": "v./n."
+ },
+ "favor": {
+  "defs": [
+   "帮忙；偏爱"
+  ],
+  "phonetic": "ˈfeɪvər",
+  "pos": "n./v."
+ },
+ "feel": {
+  "defs": [
+   "感觉"
+  ],
+  "phonetic": "fiːl",
+  "pos": "v."
+ },
+ "feeling": {
+  "defs": [
+   "感觉"
+  ],
+  "phonetic": "ˈfiːlɪŋ",
+  "pos": "n."
+ },
+ "finally": {
+  "defs": [
+   "终于"
+  ],
+  "phonetic": "ˈfaɪnəli",
+  "pos": "adv."
+ },
+ "find": {
+  "defs": [
+   "找到；发现"
+  ],
+  "phonetic": "faɪnd",
+  "pos": "v."
+ },
+ "flirt": {
+  "defs": [
+   "调情"
+  ],
+  "phonetic": "flɜːrt",
+  "pos": "v."
+ },
+ "follow": {
+  "defs": [
+   "跟随"
+  ],
+  "phonetic": "ˈfɑːloʊ",
+  "pos": "v."
+ },
+ "forever": {
+  "defs": [
+   "永远"
+  ],
+  "phonetic": "fərˈevər",
+  "pos": "adv."
+ },
+ "forgive": {
+  "defs": [
+   "原谅"
+  ],
+  "phonetic": "fərˈɡɪv",
+  "pos": "v."
+ },
+ "fortune": {
+  "defs": [
+   "财富；运气"
+  ],
+  "phonetic": "ˈfɔːrtʃən",
+  "pos": "n."
+ },
+ "free": {
+  "defs": [
+   "自由的；免费的"
+  ],
+  "phonetic": "friː",
+  "pos": "adj."
+ },
+ "freedom": {
+  "defs": [
+   "自由"
+  ],
+  "phonetic": "ˈfriːdəm",
+  "pos": "n."
+ },
+ "fridge": {
+  "defs": [
+   "冰箱"
+  ],
+  "phonetic": "frɪdʒ",
+  "pos": "n."
+ },
+ "frustrated": {
+  "defs": [
+   "沮丧的；受挫的"
+  ],
+  "phonetic": "ˈfrʌstreɪtɪd",
+  "pos": "adj."
+ },
+ "full": {
+  "defs": [
+   "满的"
+  ],
+  "phonetic": "fʊl",
+  "pos": "adj."
+ },
+ "generous": {
+  "defs": [
+   "慷慨的"
+  ],
+  "phonetic": "ˈdʒenərəs",
+  "pos": "adj."
+ },
+ "get": {
+  "defs": [
+   "得到；变得"
+  ],
+  "phonetic": "ɡet",
+  "pos": "v."
+ },
+ "give": {
+  "defs": [
+   "给"
+  ],
+  "phonetic": "ɡɪv",
+  "pos": "v."
+ },
+ "go": {
+  "defs": [
+   "去"
+  ],
+  "phonetic": "ɡoʊ",
+  "pos": "v."
+ },
+ "goal": {
+  "defs": [
+   "目标"
+  ],
+  "phonetic": "ɡoʊl",
+  "pos": "n."
+ },
+ "good": {
+  "defs": [
+   "好的"
+  ],
+  "phonetic": "ɡʊd",
+  "pos": "adj."
+ },
+ "gorgeous": {
+  "defs": [
+   "漂亮的；极好的"
+  ],
+  "phonetic": "ˈɡɔːrdʒəs",
+  "pos": "adj."
+ },
+ "gossip": {
+  "defs": [
+   "八卦；闲话"
+  ],
+  "phonetic": "ˈɡɑːsɪp",
+  "pos": "n./v."
+ },
+ "grateful": {
+  "defs": [
+   "感激的"
+  ],
+  "phonetic": "ˈɡreɪtfəl",
+  "pos": "adj."
+ },
+ "grow": {
+  "defs": [
+   "成长；种植"
+  ],
+  "phonetic": "ɡroʊ",
+  "pos": "v."
+ },
+ "guilty": {
+  "defs": [
+   "内疚的；有罪的"
+  ],
+  "phonetic": "ˈɡɪlti",
+  "pos": "adj."
+ },
+ "habit": {
+  "defs": [
+   "习惯"
+  ],
+  "phonetic": "ˈhæbɪt",
+  "pos": "n."
+ },
+ "handsome": {
+  "defs": [
+   "英俊的"
+  ],
+  "phonetic": "ˈhænsəm",
+  "pos": "adj."
+ },
+ "hang": {
+  "defs": [
+   "悬挂；闲逛"
+  ],
+  "phonetic": "hæŋ",
+  "pos": "v."
+ },
+ "happen": {
+  "defs": [
+   "发生"
+  ],
+  "phonetic": "ˈhæpən",
+  "pos": "v."
+ },
+ "happy": {
+  "defs": [
+   "快乐的"
+  ],
+  "phonetic": "ˈhæpi",
+  "pos": "adj."
+ },
+ "hard": {
+  "defs": [
+   "难的；硬的"
+  ],
+  "phonetic": "hɑːrd",
+  "pos": "adj."
+ },
+ "hear": {
+  "defs": [
+   "听见"
+  ],
+  "phonetic": "hɪr",
+  "pos": "v."
+ },
+ "help": {
+  "defs": [
+   "帮助"
+  ],
+  "phonetic": "help",
+  "pos": "v./n."
+ },
+ "hesitate": {
+  "defs": [
+   "犹豫"
+  ],
+  "phonetic": "ˈhezɪteɪt",
+  "pos": "v."
+ },
+ "high": {
+  "defs": [
+   "高的"
+  ],
+  "phonetic": "haɪ",
+  "pos": "adj."
+ },
+ "hit": {
+  "defs": [
+   "打；击中"
+  ],
+  "phonetic": "hɪt",
+  "pos": "v."
+ },
+ "hold": {
+  "defs": [
+   "拿着；举行"
+  ],
+  "phonetic": "hoʊld",
+  "pos": "v."
+ },
+ "honest": {
+  "defs": [
+   "诚实的"
+  ],
+  "phonetic": "ˈɑːnɪst",
+  "pos": "adj."
+ },
+ "honestly": {
+  "defs": [
+   "老实说"
+  ],
+  "phonetic": "ˈɑːnɪstli",
+  "pos": "adv."
+ },
+ "honey": {
+  "defs": [
+   "亲爱的；蜂蜜"
+  ],
+  "phonetic": "ˈhʌni",
+  "pos": "n."
+ },
+ "hope": {
+  "defs": [
+   "希望"
+  ],
+  "phonetic": "hoʊp",
+  "pos": "v./n."
+ },
+ "huge": {
+  "defs": [
+   "巨大的"
+  ],
+  "phonetic": "hjuːdʒ",
+  "pos": "adj."
+ },
+ "hungry": {
+  "defs": [
+   "饿的"
+  ],
+  "phonetic": "ˈhʌŋɡri",
+  "pos": "adj."
+ },
+ "ignore": {
+  "defs": [
+   "忽视"
+  ],
+  "phonetic": "ɪɡˈnɔːr",
+  "pos": "v."
+ },
+ "immediately": {
+  "defs": [
+   "立刻"
+  ],
+  "phonetic": "ɪˈmiːdiətli",
+  "pos": "adv."
+ },
+ "important": {
+  "defs": [
+   "重要的"
+  ],
+  "phonetic": "ɪmˈpɔːrtənt",
+  "pos": "adj."
+ },
+ "impress": {
+  "defs": [
+   "给…留下印象"
+  ],
+  "phonetic": "ɪmˈpres",
+  "pos": "v."
+ },
+ "include": {
+  "defs": [
+   "包括"
+  ],
+  "phonetic": "ɪnˈkluːd",
+  "pos": "v."
+ },
+ "insist": {
+  "defs": [
+   "坚持"
+  ],
+  "phonetic": "ɪnˈsɪst",
+  "pos": "v."
+ },
+ "instead": {
+  "defs": [
+   "代替；反而"
+  ],
+  "phonetic": "ɪnˈsted",
+  "pos": "adv."
+ },
+ "interrupt": {
+  "defs": [
+   "打断"
+  ],
+  "phonetic": "ˌɪntəˈrʌpt",
+  "pos": "v."
+ },
+ "issue": {
+  "defs": [
+   "问题；议题"
+  ],
+  "phonetic": "ˈɪʃuː",
+  "pos": "n."
+ },
+ "jealous": {
+  "defs": [
+   "嫉妒的"
+  ],
+  "phonetic": "ˈdʒeləs",
+  "pos": "adj."
+ },
+ "jealousy": {
+  "defs": [
+   "嫉妒"
+  ],
+  "phonetic": "ˈdʒeləsi",
+  "pos": "n."
+ },
+ "judge": {
+  "defs": [
+   "判断；评判"
+  ],
+  "phonetic": "dʒʌdʒ",
+  "pos": "v./n."
+ },
+ "keep": {
+  "defs": [
+   "保持；保留"
+  ],
+  "phonetic": "kiːp",
+  "pos": "v."
+ },
+ "kill": {
+  "defs": [
+   "杀死"
+  ],
+  "phonetic": "kɪl",
+  "pos": "v."
+ },
+ "know": {
+  "defs": [
+   "知道；认识"
+  ],
+  "phonetic": "noʊ",
+  "pos": "v."
+ },
+ "knowledge": {
+  "defs": [
+   "知识"
+  ],
+  "phonetic": "ˈnɑːlɪdʒ",
+  "pos": "n."
+ },
+ "late": {
+  "defs": [
+   "晚的"
+  ],
+  "phonetic": "leɪt",
+  "pos": "adj./adv."
+ },
+ "lately": {
+  "defs": [
+   "最近"
+  ],
+  "phonetic": "ˈleɪtli",
+  "pos": "adv."
+ },
+ "laundry": {
+  "defs": [
+   "要洗的衣物；洗衣"
+  ],
+  "phonetic": "ˈlɔːndri",
+  "pos": "n."
+ },
+ "lead": {
+  "defs": [
+   "带领；导致"
+  ],
+  "phonetic": "liːd",
+  "pos": "v."
+ },
+ "learn": {
+  "defs": [
+   "学习"
+  ],
+  "phonetic": "lɜːrn",
+  "pos": "v."
+ },
+ "leave": {
+  "defs": [
+   "离开；留下"
+  ],
+  "phonetic": "liːv",
+  "pos": "v."
+ },
+ "lend": {
+  "defs": [
+   "借出"
+  ],
+  "phonetic": "lend",
+  "pos": "v."
+ },
+ "lesson": {
+  "defs": [
+   "课；教训"
+  ],
+  "phonetic": "ˈlesən",
+  "pos": "n."
+ },
+ "let": {
+  "defs": [
+   "让"
+  ],
+  "phonetic": "let",
+  "pos": "v."
+ },
+ "like": {
+  "defs": [
+   "喜欢；像"
+  ],
+  "phonetic": "laɪk",
+  "pos": "v./prep."
+ },
+ "listen": {
+  "defs": [
+   "听"
+  ],
+  "phonetic": "ˈlɪsən",
+  "pos": "v."
+ },
+ "literally": {
+  "defs": [
+   "字面上；确实"
+  ],
+  "phonetic": "ˈlɪtərəli",
+  "pos": "adv."
+ },
+ "live": {
+  "defs": [
+   "居住；生活"
+  ],
+  "phonetic": "lɪv",
+  "pos": "v."
+ },
+ "long": {
+  "defs": [
+   "长的"
+  ],
+  "phonetic": "lɔːŋ",
+  "pos": "adj."
+ },
+ "lose": {
+  "defs": [
+   "丢失；输"
+  ],
+  "phonetic": "luːz",
+  "pos": "v."
+ },
+ "love": {
+  "defs": [
+   "爱"
+  ],
+  "phonetic": "lʌv",
+  "pos": "v./n."
+ },
+ "low": {
+  "defs": [
+   "低的"
+  ],
+  "phonetic": "loʊ",
+  "pos": "adj."
+ },
+ "loyal": {
+  "defs": [
+   "忠诚的"
+  ],
+  "phonetic": "ˈlɔɪəl",
+  "pos": "adj."
+ },
+ "make": {
+  "defs": [
+   "做；使"
+  ],
+  "phonetic": "meɪk",
+  "pos": "v."
+ },
+ "manage": {
+  "defs": [
+   "管理；设法做到"
+  ],
+  "phonetic": "ˈmænɪdʒ",
+  "pos": "v."
+ },
+ "marriage": {
+  "defs": [
+   "婚姻"
+  ],
+  "phonetic": "ˈmærɪdʒ",
+  "pos": "n."
+ },
+ "matter": {
+  "defs": [
+   "事情；要紧"
+  ],
+  "phonetic": "ˈmætər",
+  "pos": "n./v."
+ },
+ "meanwhile": {
+  "defs": [
+   "同时；与此同时"
+  ],
+  "phonetic": "ˈmiːnwaɪl",
+  "pos": "adv."
+ },
+ "meet": {
+  "defs": [
+   "遇见；满足"
+  ],
+  "phonetic": "miːt",
+  "pos": "v."
+ },
+ "memory": {
+  "defs": [
+   "记忆"
+  ],
+  "phonetic": "ˈmeməri",
+  "pos": "n."
+ },
+ "mention": {
+  "defs": [
+   "提到"
+  ],
+  "phonetic": "ˈmenʃən",
+  "pos": "v."
+ },
+ "microwave": {
+  "defs": [
+   "微波炉"
+  ],
+  "phonetic": "ˈmaɪkrəweɪv",
+  "pos": "n."
+ },
+ "moment": {
+  "defs": [
+   "时刻"
+  ],
+  "phonetic": "ˈmoʊmənt",
+  "pos": "n."
+ },
+ "move": {
+  "defs": [
+   "移动；感动"
+  ],
+  "phonetic": "muːv",
+  "pos": "v."
+ },
+ "need": {
+  "defs": [
+   "需要"
+  ],
+  "phonetic": "niːd",
+  "pos": "v./n."
+ },
+ "neighbor": {
+  "defs": [
+   "邻居"
+  ],
+  "phonetic": "ˈneɪbər",
+  "pos": "n."
+ },
+ "nervous": {
+  "defs": [
+   "紧张的；神经质的"
+  ],
+  "phonetic": "ˈnɜːrvəs",
+  "pos": "adj."
+ },
+ "new": {
+  "defs": [
+   "新的"
+  ],
+  "phonetic": "nuː",
+  "pos": "adj."
+ },
+ "notice": {
+  "defs": [
+   "注意到"
+  ],
+  "phonetic": "ˈnoʊtɪs",
+  "pos": "v./n."
+ },
+ "obviously": {
+  "defs": [
+   "显然"
+  ],
+  "phonetic": "ˈɑːbviəsli",
+  "pos": "adv."
+ },
+ "occasionally": {
+  "defs": [
+   "偶尔"
+  ],
+  "phonetic": "əˈkeɪʒənəli",
+  "pos": "adv."
+ },
+ "offer": {
+  "defs": [
+   "提供"
+  ],
+  "phonetic": "ˈɔːfər",
+  "pos": "v./n."
+ },
+ "old": {
+  "defs": [
+   "旧的；老的"
+  ],
+  "phonetic": "oʊld",
+  "pos": "adj."
+ },
+ "open": {
+  "defs": [
+   "打开；开放的"
+  ],
+  "phonetic": "ˈoʊpən",
+  "pos": "v./adj."
+ },
+ "opinion": {
+  "defs": [
+   "意见"
+  ],
+  "phonetic": "əˈpɪnjən",
+  "pos": "n."
+ },
+ "opportunity": {
+  "defs": [
+   "机会"
+  ],
+  "phonetic": "ˌɑːpərˈtuːnəti",
+  "pos": "n."
+ },
+ "otherwise": {
+  "defs": [
+   "否则"
+  ],
+  "phonetic": "ˈʌðərwaɪz",
+  "pos": "adv."
+ },
+ "pass": {
+  "defs": [
+   "通过；传递"
+  ],
+  "phonetic": "pæs",
+  "pos": "v."
+ },
+ "pay": {
+  "defs": [
+   "支付"
+  ],
+  "phonetic": "peɪ",
+  "pos": "v."
+ },
+ "pick": {
+  "defs": [
+   "挑选；捡起"
+  ],
+  "phonetic": "pɪk",
+  "pos": "v."
+ },
+ "pillow": {
+  "defs": [
+   "枕头"
+  ],
+  "phonetic": "ˈpɪloʊ",
+  "pos": "n."
+ },
+ "plan": {
+  "defs": [
+   "计划"
+  ],
+  "phonetic": "plæn",
+  "pos": "v./n."
+ },
+ "play": {
+  "defs": [
+   "玩；播放"
+  ],
+  "phonetic": "pleɪ",
+  "pos": "v."
+ },
+ "point": {
+  "defs": [
+   "指出；要点"
+  ],
+  "phonetic": "pɔɪnt",
+  "pos": "v./n."
+ },
+ "polite": {
+  "defs": [
+   "有礼貌的"
+  ],
+  "phonetic": "pəˈlaɪt",
+  "pos": "adj."
+ },
+ "possible": {
+  "defs": [
+   "可能的"
+  ],
+  "phonetic": "ˈpɑːsəbəl",
+  "pos": "adj."
+ },
+ "prefer": {
+  "defs": [
+   "更喜欢"
+  ],
+  "phonetic": "prɪˈfɜːr",
+  "pos": "v."
+ },
+ "pretend": {
+  "defs": [
+   "假装"
+  ],
+  "phonetic": "prɪˈtend",
+  "pos": "v."
+ },
+ "pretty": {
+  "defs": [
+   "漂亮的；相当"
+  ],
+  "phonetic": "ˈprɪti",
+  "pos": "adj./adv."
+ },
+ "probably": {
+  "defs": [
+   "大概"
+  ],
+  "phonetic": "ˈprɑːbəbli",
+  "pos": "adv."
+ },
+ "problem": {
+  "defs": [
+   "问题"
+  ],
+  "phonetic": "ˈprɑːbləm",
+  "pos": "n."
+ },
+ "produce": {
+  "defs": [
+   "生产"
+  ],
+  "phonetic": "prəˈduːs",
+  "pos": "v."
+ },
+ "promise": {
+  "defs": [
+   "承诺"
+  ],
+  "phonetic": "ˈprɑːmɪs",
+  "pos": "v./n."
+ },
+ "proud": {
+  "defs": [
+   "骄傲的"
+  ],
+  "phonetic": "praʊd",
+  "pos": "adj."
+ },
+ "provide": {
+  "defs": [
+   "提供"
+  ],
+  "phonetic": "prəˈvaɪd",
+  "pos": "v."
+ },
+ "pull": {
+  "defs": [
+   "拉"
+  ],
+  "phonetic": "pʊl",
+  "pos": "v."
+ },
+ "purpose": {
+  "defs": [
+   "目的"
+  ],
+  "phonetic": "ˈpɜːrpəs",
+  "pos": "n."
+ },
+ "push": {
+  "defs": [
+   "推"
+  ],
+  "phonetic": "pʊʃ",
+  "pos": "v."
+ },
+ "raise": {
+  "defs": [
+   "举起；提高"
+  ],
+  "phonetic": "reɪz",
+  "pos": "v."
+ },
+ "rarely": {
+  "defs": [
+   "很少"
+  ],
+  "phonetic": "ˈrerli",
+  "pos": "adv."
+ },
+ "reach": {
+  "defs": [
+   "到达；伸手"
+  ],
+  "phonetic": "riːtʃ",
+  "pos": "v."
+ },
+ "read": {
+  "defs": [
+   "读"
+  ],
+  "phonetic": "riːd",
+  "pos": "v."
+ },
+ "ready": {
+  "defs": [
+   "准备好的"
+  ],
+  "phonetic": "ˈredi",
+  "pos": "adj."
+ },
+ "realize": {
+  "defs": [
+   "意识到；实现"
+  ],
+  "phonetic": "ˈriːəlaɪz",
+  "pos": "v."
+ },
+ "reason": {
+  "defs": [
+   "原因；理由"
+  ],
+  "phonetic": "ˈriːzən",
+  "pos": "n."
+ },
+ "receive": {
+  "defs": [
+   "收到"
+  ],
+  "phonetic": "rɪˈsiːv",
+  "pos": "v."
+ },
+ "recently": {
+  "defs": [
+   "最近"
+  ],
+  "phonetic": "ˈriːsəntli",
+  "pos": "adv."
+ },
+ "refuse": {
+  "defs": [
+   "拒绝"
+  ],
+  "phonetic": "rɪˈfjuːz",
+  "pos": "v."
+ },
+ "regret": {
+  "defs": [
+   "后悔"
+  ],
+  "phonetic": "rɪˈɡret",
+  "pos": "v./n."
+ },
+ "relationship": {
+  "defs": [
+   "关系"
+  ],
+  "phonetic": "rɪˈleɪʃənʃɪp",
+  "pos": "n."
+ },
+ "relieved": {
+  "defs": [
+   "宽慰的"
+  ],
+  "phonetic": "rɪˈliːvd",
+  "pos": "adj."
+ },
+ "remain": {
+  "defs": [
+   "保持；剩下"
+  ],
+  "phonetic": "rɪˈmeɪn",
+  "pos": "v."
+ },
+ "remember": {
+  "defs": [
+   "记得"
+  ],
+  "phonetic": "rɪˈmembər",
+  "pos": "v."
+ },
+ "remind": {
+  "defs": [
+   "提醒"
+  ],
+  "phonetic": "rɪˈmaɪnd",
+  "pos": "v."
+ },
+ "replace": {
+  "defs": [
+   "替换"
+  ],
+  "phonetic": "rɪˈpleɪs",
+  "pos": "v."
+ },
+ "report": {
+  "defs": [
+   "报告"
+  ],
+  "phonetic": "rɪˈpɔːrt",
+  "pos": "v./n."
+ },
+ "require": {
+  "defs": [
+   "需要；要求"
+  ],
+  "phonetic": "rɪˈkwaɪər",
+  "pos": "v."
+ },
+ "result": {
+  "defs": [
+   "结果"
+  ],
+  "phonetic": "rɪˈzʌlt",
+  "pos": "n."
+ },
+ "return": {
+  "defs": [
+   "返回；归还"
+  ],
+  "phonetic": "rɪˈtɜːrn",
+  "pos": "v."
+ },
+ "ride": {
+  "defs": [
+   "骑；乘"
+  ],
+  "phonetic": "raɪd",
+  "pos": "v."
+ },
+ "ridiculous": {
+  "defs": [
+   "荒谬的；可笑的"
+  ],
+  "phonetic": "rɪˈdɪkjələs",
+  "pos": "adj."
+ },
+ "right": {
+  "defs": [
+   "对的；右边"
+  ],
+  "phonetic": "raɪt",
+  "pos": "adj./n."
+ },
+ "roommate": {
+  "defs": [
+   "室友"
+  ],
+  "phonetic": "ˈruːmmeɪt",
+  "pos": "n."
+ },
+ "rude": {
+  "defs": [
+   "粗鲁的"
+  ],
+  "phonetic": "ruːd",
+  "pos": "adj."
+ },
+ "run": {
+  "defs": [
+   "跑；经营"
+  ],
+  "phonetic": "rʌn",
+  "pos": "v."
+ },
+ "sad": {
+  "defs": [
+   "悲伤的"
+  ],
+  "phonetic": "sæd",
+  "pos": "adj."
+ },
+ "same": {
+  "defs": [
+   "相同的"
+  ],
+  "phonetic": "seɪm",
+  "pos": "adj."
+ },
+ "see": {
+  "defs": [
+   "看见；明白"
+  ],
+  "phonetic": "siː",
+  "pos": "v."
+ },
+ "seem": {
+  "defs": [
+   "似乎"
+  ],
+  "phonetic": "siːm",
+  "pos": "v."
+ },
+ "seldom": {
+  "defs": [
+   "很少"
+  ],
+  "phonetic": "ˈseldəm",
+  "pos": "adv."
+ },
+ "selfish": {
+  "defs": [
+   "自私的"
+  ],
+  "phonetic": "ˈselfɪʃ",
+  "pos": "adj."
+ },
+ "sell": {
+  "defs": [
+   "卖"
+  ],
+  "phonetic": "sel",
+  "pos": "v."
+ },
+ "send": {
+  "defs": [
+   "发送"
+  ],
+  "phonetic": "send",
+  "pos": "v."
+ },
+ "sensitive": {
+  "defs": [
+   "敏感的"
+  ],
+  "phonetic": "ˈsensətɪv",
+  "pos": "adj."
+ },
+ "serious": {
+  "defs": [
+   "严肃的；认真的"
+  ],
+  "phonetic": "ˈsɪriəs",
+  "pos": "adj."
+ },
+ "seriously": {
+  "defs": [
+   "认真地；说真的"
+  ],
+  "phonetic": "ˈsɪriəsli",
+  "pos": "adv."
+ },
+ "serve": {
+  "defs": [
+   "服务；上菜"
+  ],
+  "phonetic": "sɜːrv",
+  "pos": "v."
+ },
+ "set": {
+  "defs": [
+   "设置；放置"
+  ],
+  "phonetic": "set",
+  "pos": "v."
+ },
+ "shake": {
+  "defs": [
+   "摇动"
+  ],
+  "phonetic": "ʃeɪk",
+  "pos": "v."
+ },
+ "shoot": {
+  "defs": [
+   "射击；拍摄"
+  ],
+  "phonetic": "ʃuːt",
+  "pos": "v."
+ },
+ "short": {
+  "defs": [
+   "短的"
+  ],
+  "phonetic": "ʃɔːrt",
+  "pos": "adj."
+ },
+ "show": {
+  "defs": [
+   "展示"
+  ],
+  "phonetic": "ʃoʊ",
+  "pos": "v./n."
+ },
+ "shut": {
+  "defs": [
+   "关闭"
+  ],
+  "phonetic": "ʃʌt",
+  "pos": "v."
+ },
+ "silly": {
+  "defs": [
+   "傻的；可笑的"
+  ],
+  "phonetic": "ˈsɪli",
+  "pos": "adj."
+ },
+ "sink": {
+  "defs": [
+   "水槽；下沉"
+  ],
+  "phonetic": "sɪŋk",
+  "pos": "n./v."
+ },
+ "sit": {
+  "defs": [
+   "坐"
+  ],
+  "phonetic": "sɪt",
+  "pos": "v."
+ },
+ "situation": {
+  "defs": [
+   "情况"
+  ],
+  "phonetic": "ˌsɪtʃuˈeɪʃən",
+  "pos": "n."
+ },
+ "small": {
+  "defs": [
+   "小的"
+  ],
+  "phonetic": "smɔːl",
+  "pos": "adj."
+ },
+ "soap": {
+  "defs": [
+   "肥皂"
+  ],
+  "phonetic": "soʊp",
+  "pos": "n."
+ },
+ "solution": {
+  "defs": [
+   "解决方案"
+  ],
+  "phonetic": "səˈluːʃən",
+  "pos": "n."
+ },
+ "speak": {
+  "defs": [
+   "说话"
+  ],
+  "phonetic": "spiːk",
+  "pos": "v."
+ },
+ "spend": {
+  "defs": [
+   "花费"
+  ],
+  "phonetic": "spend",
+  "pos": "v."
+ },
+ "spoil": {
+  "defs": [
+   "破坏；宠坏"
+  ],
+  "phonetic": "spɔɪl",
+  "pos": "v."
+ },
+ "stand": {
+  "defs": [
+   "站；忍受"
+  ],
+  "phonetic": "stænd",
+  "pos": "v."
+ },
+ "stay": {
+  "defs": [
+   "停留"
+  ],
+  "phonetic": "steɪ",
+  "pos": "v."
+ },
+ "steal": {
+  "defs": [
+   "偷"
+  ],
+  "phonetic": "stiːl",
+  "pos": "v."
+ },
+ "stop": {
+  "defs": [
+   "停止"
+  ],
+  "phonetic": "stɑːp",
+  "pos": "v."
+ },
+ "struggle": {
+  "defs": [
+   "挣扎；努力"
+  ],
+  "phonetic": "ˈstrʌɡəl",
+  "pos": "v./n."
+ },
+ "stubborn": {
+  "defs": [
+   "固执的"
+  ],
+  "phonetic": "ˈstʌbərn",
+  "pos": "adj."
+ },
+ "study": {
+  "defs": [
+   "学习；研究"
+  ],
+  "phonetic": "ˈstʌdi",
+  "pos": "v./n."
+ },
+ "success": {
+  "defs": [
+   "成功"
+  ],
+  "phonetic": "səkˈses",
+  "pos": "n."
+ },
+ "suddenly": {
+  "defs": [
+   "突然"
+  ],
+  "phonetic": "ˈsʌdənli",
+  "pos": "adv."
+ },
+ "suggest": {
+  "defs": [
+   "建议；暗示"
+  ],
+  "phonetic": "səɡˈdʒest",
+  "pos": "v."
+ },
+ "support": {
+  "defs": [
+   "支持"
+  ],
+  "phonetic": "səˈpɔːrt",
+  "pos": "v./n."
+ },
+ "sure": {
+  "defs": [
+   "确定的"
+  ],
+  "phonetic": "ʃʊr",
+  "pos": "adj."
+ },
+ "survive": {
+  "defs": [
+   "生存；挺过"
+  ],
+  "phonetic": "sərˈvaɪv",
+  "pos": "v."
+ },
+ "swallow": {
+  "defs": [
+   "吞咽"
+  ],
+  "phonetic": "ˈswɑːloʊ",
+  "pos": "v."
+ },
+ "sweetheart": {
+  "defs": [
+   "亲爱的；心上人"
+  ],
+  "phonetic": "ˈswiːthɑːrt",
+  "pos": "n."
+ },
+ "take": {
+  "defs": [
+   "拿；花费"
+  ],
+  "phonetic": "teɪk",
+  "pos": "v."
+ },
+ "tell": {
+  "defs": [
+   "告诉"
+  ],
+  "phonetic": "tel",
+  "pos": "v."
+ },
+ "tend": {
+  "defs": [
+   "倾向于"
+  ],
+  "phonetic": "tend",
+  "pos": "v."
+ },
+ "terrible": {
+  "defs": [
+   "糟糕的"
+  ],
+  "phonetic": "ˈterəbəl",
+  "pos": "adj."
+ },
+ "terrific": {
+  "defs": [
+   "极好的；了不起的"
+  ],
+  "phonetic": "təˈrɪfɪk",
+  "pos": "adj."
+ },
+ "think": {
+  "defs": [
+   "想；认为"
+  ],
+  "phonetic": "θɪŋk",
+  "pos": "v."
+ },
+ "though": {
+  "defs": [
+   "虽然；不过"
+  ],
+  "phonetic": "ðoʊ",
+  "pos": "conj./adv."
+ },
+ "throw": {
+  "defs": [
+   "扔"
+  ],
+  "phonetic": "θroʊ",
+  "pos": "v."
+ },
+ "tiny": {
+  "defs": [
+   "极小的"
+  ],
+  "phonetic": "ˈtaɪni",
+  "pos": "adj."
+ },
+ "tired": {
+  "defs": [
+   "累的"
+  ],
+  "phonetic": "ˈtaɪərd",
+  "pos": "adj."
+ },
+ "tolerate": {
+  "defs": [
+   "忍受"
+  ],
+  "phonetic": "ˈtɑːləreɪt",
+  "pos": "v."
+ },
+ "totally": {
+  "defs": [
+   "完全地"
+  ],
+  "phonetic": "ˈtoʊtəli",
+  "pos": "adv."
+ },
+ "towel": {
+  "defs": [
+   "毛巾"
+  ],
+  "phonetic": "ˈtaʊəl",
+  "pos": "n."
+ },
+ "trash": {
+  "defs": [
+   "垃圾"
+  ],
+  "phonetic": "træʃ",
+  "pos": "n."
+ },
+ "trouble": {
+  "defs": [
+   "麻烦"
+  ],
+  "phonetic": "ˈtrʌbəl",
+  "pos": "n."
+ },
+ "trust": {
+  "defs": [
+   "信任"
+  ],
+  "phonetic": "trʌst",
+  "pos": "n./v."
+ },
+ "truth": {
+  "defs": [
+   "真相"
+  ],
+  "phonetic": "truːθ",
+  "pos": "n."
+ },
+ "try": {
+  "defs": [
+   "尝试"
+  ],
+  "phonetic": "traɪ",
+  "pos": "v."
+ },
+ "understand": {
+  "defs": [
+   "理解"
+  ],
+  "phonetic": "ˌʌndərˈstænd",
+  "pos": "v."
+ },
+ "unless": {
+  "defs": [
+   "除非"
+  ],
+  "phonetic": "ənˈles",
+  "pos": "conj."
+ },
+ "upset": {
+  "defs": [
+   "心烦的；使不安"
+  ],
+  "phonetic": "ʌpˈset",
+  "pos": "adj./v."
+ },
+ "use": {
+  "defs": [
+   "使用"
+  ],
+  "phonetic": "juːz",
+  "pos": "v."
+ },
+ "usually": {
+  "defs": [
+   "通常"
+  ],
+  "phonetic": "ˈjuːʒuəli",
+  "pos": "adv."
+ },
+ "vacuum": {
+  "defs": [
+   "吸尘器；真空"
+  ],
+  "phonetic": "ˈvækjuːm",
+  "pos": "n."
+ },
+ "wait": {
+  "defs": [
+   "等待"
+  ],
+  "phonetic": "weɪt",
+  "pos": "v."
+ },
+ "walk": {
+  "defs": [
+   "走路"
+  ],
+  "phonetic": "wɔːk",
+  "pos": "v."
+ },
+ "want": {
+  "defs": [
+   "想要"
+  ],
+  "phonetic": "wɑːnt",
+  "pos": "v."
+ },
+ "warn": {
+  "defs": [
+   "警告"
+  ],
+  "phonetic": "wɔːrn",
+  "pos": "v."
+ },
+ "waste": {
+  "defs": [
+   "浪费"
+  ],
+  "phonetic": "weɪst",
+  "pos": "v./n."
+ },
+ "watch": {
+  "defs": [
+   "观看；手表"
+  ],
+  "phonetic": "wɑːtʃ",
+  "pos": "v./n."
+ },
+ "wear": {
+  "defs": [
+   "穿着；磨损"
+  ],
+  "phonetic": "wer",
+  "pos": "v."
+ },
+ "wedding": {
+  "defs": [
+   "婚礼"
+  ],
+  "phonetic": "ˈwedɪŋ",
+  "pos": "n."
+ },
+ "weird": {
+  "defs": [
+   "奇怪的"
+  ],
+  "phonetic": "wɪrd",
+  "pos": "adj."
+ },
+ "whatever": {
+  "defs": [
+   "无论什么；随便"
+  ],
+  "phonetic": "wətˈevər",
+  "pos": "pron."
+ },
+ "whichever": {
+  "defs": [
+   "无论哪个"
+  ],
+  "phonetic": "wɪtʃˈevər",
+  "pos": "pron."
+ },
+ "whisper": {
+  "defs": [
+   "低语；耳语"
+  ],
+  "phonetic": "ˈwɪspər",
+  "pos": "v./n."
+ },
+ "win": {
+  "defs": [
+   "赢"
+  ],
+  "phonetic": "wɪn",
+  "pos": "v."
+ },
+ "wonder": {
+  "defs": [
+   "想知道；奇迹"
+  ],
+  "phonetic": "ˈwʌndər",
+  "pos": "v./n."
+ },
+ "work": {
+  "defs": [
+   "工作；起作用"
+  ],
+  "phonetic": "wɜːrk",
+  "pos": "v./n."
+ },
+ "worry": {
+  "defs": [
+   "担心"
+  ],
+  "phonetic": "ˈwɜːri",
+  "pos": "v./n."
+ },
+ "write": {
+  "defs": [
+   "写"
+  ],
+  "phonetic": "raɪt",
+  "pos": "v."
+ },
+ "wrong": {
+  "defs": [
+   "错的"
+  ],
+  "phonetic": "rɔːŋ",
+  "pos": "adj."
+ },
+ "yell": {
+  "defs": [
+   "大喊"
+  ],
+  "phonetic": "jel",
+  "pos": "v."
+ },
+ "young": {
+  "defs": [
+   "年轻的"
+  ],
+  "phonetic": "jʌŋ",
+  "pos": "adj."
+ }
+}

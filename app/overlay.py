@@ -268,6 +268,10 @@ class SubtitleOverlay:
         """判断鼠标在窗口的哪条边/哪个角上。
 
         x,y 是相对画布的坐标；返回 "n"/"s"/"e"/"w"/"ne"/... 或 None。
+
+        注意：窗口贴近屏幕边缘时，那条边可能已经贴到屏幕外，
+        鼠标点不到。这种情况下用户可以按住 Alt 拖动来移动窗口
+        （见 _on_press），或先拖离边缘。
         """
         W, H = self.w, self.h
         t = self.edge_px
@@ -295,9 +299,37 @@ class SubtitleOverlay:
             return "e"
         return None
 
+    def _force_move(self) -> bool:
+        """Alt 键按下时，强制进入「移动窗口」模式。
+
+        用途：窗口贴到屏幕边缘后，那条边的缩放热区点不到了，
+        或者窗口几乎占满宽度，中间没有空白可拖。
+        按住 Alt 后任意位置拖都是移动，能先把窗口挪开再调尺寸。
+        """
+        try:
+            import win32api
+            return bool(win32api.GetAsyncKeyState(0x12) & 0x8000)  # VK_MENU(Alt)
+        except Exception:
+            return False
+
     def _on_motion(self, e):
         """悬停时把光标变成缩放箭头，让用户知道这里能拖。"""
         if self._edge:      # 正在缩放，别改光标
+            return
+        # 记录按钮 hover 高亮
+        on_btn = self._hit_record_btn(e.x, e.y)
+        if on_btn != getattr(self, "_recbtn_hot", False):
+            self._recbtn_hot = on_btn
+            try:
+                self._draw_record_btn()
+            except Exception:
+                pass
+        if on_btn:
+            try:
+                self.canvas.configure(cursor="hand2")
+            except Exception:
+                pass
+            self._hover_edge = None
             return
         edge = self._hit_edge(e.x, e.y)
         try:
@@ -307,6 +339,23 @@ class SubtitleOverlay:
         self._hover_edge = edge
 
     def _on_press(self, e):
+        # 记录按钮优先（它压在右侧缩放热区上，必须先判）
+        if self._hit_record_btn(e.x, e.y):
+            self._drag_off = None
+            self._edge = None
+            return
+
+        # Alt + 拖动 = 强制移动窗口（窗口贴边、点不到缩放热区时的退路）
+        if self._force_move():
+            self._edge = None
+            self._drag_off = (e.x_root - self.root.winfo_x(),
+                              e.y_root - self.root.winfo_y())
+            try:
+                self.canvas.configure(cursor="fleur")
+            except Exception:
+                pass
+            return
+
         edge = self._hit_edge(e.x, e.y)
         if edge:
             # 命中边缘 -> 进入缩放模式
@@ -370,6 +419,11 @@ class SubtitleOverlay:
         self._render()
 
     def _on_release(self, e):
+        # 记录按钮：按下时没进入拖动/缩放，且抬起仍在按钮上 => 算一次点击
+        if self._drag_off is None and self._edge is None \
+                and self._hit_record_btn(e.x, e.y):
+            self.open_records()
+            return
         if self._edge:
             self._edge = None
             self._resize0 = None
@@ -380,6 +434,23 @@ class SubtitleOverlay:
             # 松手后记住尺寸，下次启动沿用
             self._save_remembered_size()
         self._drag_off = None
+
+    def open_records(self):
+        """打开记录浏览窗口（实现由 main.py 注入到 self.show_records）。"""
+        fn = getattr(self, "show_records", None)
+        if fn is None:
+            try:
+                self.push("记录窗口未启用", "")
+            except Exception:
+                pass
+            return
+        try:
+            fn()
+        except Exception as e:
+            try:
+                self.push(f"记录窗口打开失败：{e}", "")
+            except Exception:
+                pass
 
     def _on_wheel(self, e):
         self.refont(2 if e.delta > 0 else -2)
@@ -536,6 +607,31 @@ class SubtitleOverlay:
         self._zh_reserve_cache = h
         return h
 
+    def _resize_keep_bottom(self, W: int, H: int, old_h: int):
+        """改变窗口尺寸时保持底边不动（向上或向下生长）。
+
+        为什么需要：Windows 下 `geometry("WxH")` 只改尺寸、不动左上角，
+        所以窗口贴在屏幕底部时，一旦内容变多把高度撑大，窗口就会往下溢出
+        屏幕，用户看不到最后一行。
+        这里把「底边」当作锚点：新 y = 旧 y + (旧高 - 新高)。
+        再夹一下不要超出屏幕顶部。
+        """
+        try:
+            x = self.root.winfo_x()
+            y = self.root.winfo_y()
+            sh = self.root.winfo_screenheight()
+            new_y = y + (old_h - H)
+            if new_y < 0:
+                new_y = 0
+            if new_y + H > sh:
+                new_y = max(0, sh - H)
+            self.root.geometry(f"{W}x{H}+{x}+{new_y}")
+        except Exception:
+            try:
+                self.root.geometry(f"{W}x{H}")
+            except Exception:
+                pass
+
     def _render(self):
         c = self.canvas
         c.delete("all")
@@ -581,11 +677,15 @@ class SubtitleOverlay:
             H = self._user_h
         else:
             H = max(70, min(total, 480))
-        # 关键：先把窗口尺寸定下来，再用新的 H 排版
+        # 关键：先把窗口尺寸定下来，再用新的 H 排版。
+        # 高度变化时必须带位置一起设置，否则当窗口贴着屏幕底部时，
+        # 变高会往下溢出屏幕（Windows 保持左上角不动）。
+        # 这里按「底边不动、向上生长」处理：用户把字幕放在底部时视觉最稳。
         if H != self.h:
+            old_h = self.h
             self.h = H
             self.canvas.configure(height=H)
-            self.root.geometry(f"{W}x{H}")
+            self._resize_keep_bottom(W, H, old_h)
         self.canvas.configure(width=W, height=H)
 
         # 圆角深色面板
@@ -650,6 +750,37 @@ class SubtitleOverlay:
                               fill="#5a5a62", anchor="s", justify="center")
 
             y -= hh + gap
+
+        self._draw_record_btn()
+
+    # ------------------------------------------------------------ 记录按钮
+    # 右上角的小按钮，点开记录浏览窗口。做成半透明、平时不抢眼，
+    # 鼠标移上去才变亮——毕竟它是辅助功能，不该干扰看字幕。
+    def _draw_record_btn(self):
+        c = self.canvas
+        c.delete("recbtn")
+        if not getattr(self.cfg, "show_record_btn", True):
+            return
+        W = self.w
+        bx, by = W - 30, 26
+        hot = getattr(self, "_recbtn_hot", False)
+        fill = "#3a3a46" if hot else "#22222a"
+        self.canvas.create_oval(
+            bx - 12, by - 12, bx + 12, by + 12,
+            fill=fill, outline="#4a4a58", width=1, tags="recbtn")
+        # 三条横线 = 列表图标
+        for i, dy in enumerate((-4, 0, 4)):
+            self.canvas.create_line(
+                bx - 6, by + dy, bx + 6, by + dy,
+                fill="#d8d8de" if hot else "#9a9aa4", width=1.6,
+                tags="recbtn")
+        self._recbtn_bbox = (bx - 12, by - 12, bx + 12, by + 12)
+
+    def _hit_record_btn(self, x: int, y: int) -> bool:
+        bb = getattr(self, "_recbtn_bbox", None)
+        if not bb:
+            return False
+        return bb[0] <= x <= bb[2] and bb[1] <= y <= bb[3]
 
     def _round_rect(self, x1, y1, x2, y2, r, **kw):
         pts = [
