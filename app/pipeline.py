@@ -116,6 +116,9 @@ class Pipeline:
 
         # 两个模型都就绪的信号
         self._ready = threading.Event()
+        # 致命失败原因（识别模型加载不了 -> 程序不可能工作）。
+        # 界面靠它判断「该退出」而不是「继续假装加载中」。
+        self.fatal_error: str = ""
 
         self.capture = AudioCapture(cfg, self.seg_q, self.stop_event,
                                     on_status=self.on_status)
@@ -144,9 +147,32 @@ class Pipeline:
         try:
             self.asr.load()
         except Exception as e:
-            # 识别模型都加载不了就别假装在跑了，直接把原因显示出来
-            self.log(f"[识别模型加载失败] {type(e).__name__}: {e}")
-            self.on_status(f"识别模型加载失败：{type(e).__name__}")
+            # 识别模型都加载不了就别假装在跑了，直接把原因显示出来。
+            # 必须带上**具体异常信息**：只写 "AttributeError" 时用户完全无从下手
+            # （真实案例：tokenizers 版本混装导致 import 失败，界面上只有
+            # 一句加载失败，看着就像一直卡在加载模型）。
+            detail = f"{type(e).__name__}: {e}"
+            self.fatal_error = detail
+            self.log(f"[识别模型加载失败] {detail}")
+            import traceback
+            tb = traceback.format_exc()
+            self.log(tb)
+            # 完整堆栈同时落到文件，方便直接发给别人排查（界面上放不下）
+            try:
+                import os
+                import time as _t
+                p = os.path.join(
+                    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                    "启动错误.log")
+                with open(p, "a", encoding="utf-8") as f:
+                    f.write(f"\n===== {_t.strftime('%Y-%m-%d %H:%M:%S')} =====\n")
+                    f.write(tb)
+                self.log(f"[启动错误] 详细信息已写入 {p}")
+            except Exception:
+                pass
+            # 状态栏只放一行关键结论，堆栈进日志文件（状态区太小，放不下）
+            self.on_status(f"识别模型加载失败，程序将退出：{detail}"
+                           "（详情见 启动错误.log，或先跑 诊断.bat）")
             self.stop_event.set()
             return
         mt_ready = threading.Event()
@@ -167,8 +193,18 @@ class Pipeline:
         # 这段时间界面必须给出**会变化的**提示，否则用户看到的就是
         # 「一直停在正在加载模型」→ 以为卡死。每 3 秒报一次已等秒数。
         def progress():
+            warned = False
             while not mt_ready.wait(3.0):
                 waited = time.monotonic() - t_boot
+                if waited > 90 and not warned:
+                    # 正常机器最多 40~60 秒。超过 90 秒基本是出问题了
+                    # （依赖缺失 / 磁盘卡 / 模型文件损坏），必须说清楚怎么查，
+                    # 不然界面上的「加载中」和「卡死」长得一模一样。
+                    warned = True
+                    self.on_status(
+                        f"翻译模型已加载 {waited:.0f} 秒仍未完成，可能卡住了。"
+                        "可按 Esc 隐藏窗口，然后看命令行窗口的报错；"
+                        "或改用免 Key 翻译：启动字幕.bat 里加 --mt free")
                 self.on_status(f"翻译模型加载中… 已等 {waited:.0f} 秒"
                                f"（首次启动较慢，请稍候）")
         threading.Thread(target=progress, daemon=True, name="MtProgress").start()

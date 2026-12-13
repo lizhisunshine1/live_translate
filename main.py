@@ -352,7 +352,7 @@ def run_gui(cfg: Config):
         if not msg:
             return
         urgent = ("没收到" in msg) or ("采集" in msg and "失败" in msg) \
-            or ("中断" in msg) or ("不可用" in msg)
+            or ("中断" in msg) or ("不可用" in msg) or ("失败" in msg)
         root.after(0, lambda: ov.set_status(msg, force=urgent))
 
     pipeline = Pipeline(cfg, on_subtitle=on_subtitle, on_status=on_status,
@@ -397,14 +397,28 @@ def run_gui(cfg: Config):
         try:
             pipeline.start()
             if cfg.selftest_sec:
-                # 等两个模型都真正就绪后再开始计时
-                pipeline.wait_ready(timeout=180)
+                # 等两个模型都真正就绪后再开始计时。
+                # wait_ready 返回 False = 没等到（模型坏了/超时），
+                # 不能照样打印「模型就绪」——那会误导成一切都好。
+                if not pipeline.wait_ready(timeout=180):
+                    print(f"[自检] 模型未就绪：{pipeline.fatal_error or '等待超时'}")
+                    root.after(0, quit_app)
+                    return
                 print(f"[自检] 模型就绪，{cfg.selftest_sec}s 后自动退出")
                 root.after(int(cfg.selftest_sec * 1000),
                            lambda: (print("[自检] 正常退出"), quit_app()))
+                return
+            # 识别模型加载失败 = 程序不可能出字幕。之前只把原因写在状态栏，
+            # 窗口继续留着、采集继续跑，用户看到的就是「一直没字幕」，
+            # 完全猜不到是报错（真实踩过：tokenizers 坏掉卡了一分钟以上）。
+            # 这里停留一会儿让用户读完提示，然后主动退出。
+            if pipeline.fatal_error:
+                print("[启动失败]", pipeline.fatal_error)
+                root.after(8000, quit_app)
         except Exception as e:
             print("[启动失败]", type(e).__name__, e)
             root.after(0, lambda: ov.push(f"启动失败：{e}", ""))
+            root.after(8000, quit_app)
 
     threading.Thread(target=boot, daemon=True).start()
 
