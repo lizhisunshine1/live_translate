@@ -13,6 +13,19 @@ chcp 65001 >nul 2>&1
 
 set "PYEXE="
 
+rem 1) Prefer a project-local virtualenv. Installing into the system Python
+rem    mixes this project's deps with everything else on the machine, which
+rem    is how a broken "tokenizers" once broke startup entirely.
+if exist "%~dp0venv\Scripts\python.exe" (
+    set "PYEXE=%~dp0venv\Scripts\python.exe"
+    goto :found
+)
+if exist "%~dp0.venv\Scripts\python.exe" (
+    set "PYEXE=%~dp0.venv\Scripts\python.exe"
+    goto :found
+)
+
+rem 2) Fall back to a system-wide interpreter.
 if exist "C:\Program Files\Python311\python.exe" (
     set "PYEXE=C:\Program Files\Python311\python.exe"
     goto :found

@@ -5,23 +5,55 @@
 #       换平台无法直接运行。
 # Python 3.10 ~ 3.12（开发环境 3.11.8 / Windows）
 #
-# 安装：
-#   pip install -r requirements.txt
+# ============================================================
+#  安装位置（重要，装错地方会出现「明明装了却导入失败」）
+# ============================================================
 #
-# 如果只想跑「免 Key 在线翻译」（--mt free），其实只需要前 3 个：
-#   numpy / soundcard / faster-whisper
-# 后面的 torch + transformers 只有用本地 opus-mt 翻译模型时才需要，
-# 它们体积大（约 2GB）、首次导入要 20 秒以上，不用就别装。
+# 【强烈建议】在项目目录下建虚拟环境，依赖全装进项目里：
+#
+#     cd <项目目录>         比如 C:\Users\Administrator\WorkBuddy\...\en2zh-live-subs
+#     python -m venv venv
+#     venv\Scripts\activate
+#     pip install -r requirements.txt
+#
+#   虚拟环境位置：<项目目录>\venv\Scripts\python.exe
+#   依赖实际落在：<项目目录>\venv\Lib\site-packages\
+#   启动脚本会自动优先使用项目里的 venv，不需要手动 activate。
+#
+# 【不建 venv 会怎样】pip 装到「当前用户目录」，而不是 Python 安装目录：
+#
+#     pip install  ->  C:\Users\<用户名>\AppData\Roaming\Python\Python311\site-packages\
+#
+#   搜包顺序中用户目录优先级高于 Python 安装目录，同一台机器上其他项目
+#   装的包会盖住这边的包。本项目曾因此踩坑：tokenizers 被别的项目装成
+#   0.23.3，与 transformers 4.44 要求的 <0.20 冲突，程序直接起不来。
+#
+#   用 --user 安装也是同一个位置；装到系统目录（Program Files）则需管理员权限。
+#
+# 【查看当前装在哪】
+#     python -m pip show <包名>        # 看 Location 一行
+#     python -c "import sys; print(sys.path)"
+#
+# ============================================================
+#  版本约束（不要随意放宽）
+# ============================================================
+#
+# transformers 与本项目的模型强相关，必须锁 <5：
+#   * transformers 4.44 要求 tokenizers >=0.19,<0.20
+#   * transformers 5.x 改了 API，MarianMT 加载路径不保证兼容
+# 本项目实测通过的组合：transformers 4.44.2 + tokenizers 0.19.1
+#
+# ============================================================
 
-# ---------- 运行必需 ----------
+# ---------- 运行必需（约 120 MB） ----------
 numpy>=1.24
 soundcard>=0.4.2          # 采集系统声音（WASAPI 回环）和麦克风
 faster-whisper>=1.0.0     # 语音识别（CTranslate2 后端，CPU 上快）
 
-# ---------- 本地翻译模型（可选） ----------
+# ---------- 本地翻译模型（默认后端，约 2.5 GB） ----------
 # 只有 --mt local（默认）需要；用 --mt free / --mt openai 可以不装
-torch>=2.0                # 仅 CPU 版即可：pip install torch --index-url https://download.pytorch.org/whl/cpu
-transformers>=4.30        # 加载 opus-mt-en-zh
+torch>=2.0                # 仅 CPU 版即可，见下方「CPU 版 torch」
+transformers>=4.30,<5     # 上限必须 <5，见文首说明
 
 # ---------- 可选工具依赖 ----------
 # 生成预览图（tools/make_preview.py）
@@ -30,5 +62,25 @@ Pillow>=10.0
 scipy>=1.10
 # 对比 SenseVoice 识别模型（tools/compare_asr.py），不用就不装
 funasr>=1.1
-# Windows 音频设备枚举 / 样例生成（tools/make_sample.py）
+# Windows 音频设备枚举 / 样例生成 / 词典发音（SAPI）
 pywin32>=306; sys_platform == "win32"
+
+# ============================================================
+#  CPU 版 torch（体积小很多，CPU 推理够用）
+# ============================================================
+# 默认的 pip install torch 会拉 CUDA 版本，约 2.5 GB，纯浪费。
+# 只要 CPU 版就显式指定源：
+#
+#     pip install torch --index-url https://download.pytorch.org/whl/cpu
+#     pip install -r requirements.txt
+#
+# ============================================================
+#  模型权重不在 PyPI，需要单独下载到 <项目目录>\models\
+# ============================================================
+#     python tools/download_models.py
+#
+#   models\whisper-base-en\   识别模型  约 141 MB   （必需）
+#   models\opus-mt-en-zh\     翻译模型  约 301 MB   （--mt local 必需）
+#   models\whisper-small-en\  更准的识别模型 约 464 MB（可选，--asr 切换）
+#
+#   这些文件不能 pip 安装，也不在 git 仓库里（太大）。

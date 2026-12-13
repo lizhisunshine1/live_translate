@@ -168,37 +168,110 @@ recordings/
 
 - Windows 10 / 11（64 位）
 - Python 3.10 ~ 3.12（开发环境 3.11.8）
-- 约 2GB 磁盘（识别模型 141MB + 翻译模型 301MB，其余为依赖）
-- 若要用「批量生成字幕」，另需 `ffmpeg`
+- 磁盘约 3 GB（依赖 ~2.5GB + 模型 ~440MB），若只装 CPU 版 torch 会省下约 2GB
+- 若要用「批量生成字幕」，另需 `ffmpeg`（需在 PATH 里）
 
 > **确认你的系统位数**：`设置 → 系统 → 关于 → 系统类型`，需为「64 位操作系统」。
 > 32 位 Windows 装不上 `torch`，本地翻译模型会不可用。
 
-### 2. 安装
+### 2. 安装（含安装位置说明）
+
+#### 2.1 要装哪些东西
+
+| 类别 | 内容 | 必需？ | 装到哪 |
+|---|---|---|---|
+| Python 解释器 | Python 3.10~3.12 64 位 | **必需** | `C:\Program Files\Python311\`（官方安装包默认） |
+| Python 依赖包 | `requirements.txt` 里的库 | **必需** | **虚拟环境**或用户目录，见 2.2 |
+| 识别模型 | `whisper-base-en`（141MB） | **必需** | `<项目目录>\models\whisper-base-en\` |
+| 翻译模型 | `opus-mt-en-zh`（301MB） | 用本地翻译时必需 | `<项目目录>\models\opus-mt-en-zh\` |
+| ffmpeg | 视频转字幕时才用 | 可选 | 任意 PATH 目录，如 `C:\ffmpeg\bin\` |
+
+> **模型不走 pip**，`pip install` 装不到它们，必须用 `tools/download_models.py`
+> 下载到项目的 `models\` 目录。这些文件也不在 git 仓库里（太大）。
+
+#### 2.2 依赖装在哪里（重点）
+
+**强烈建议装进项目自己的虚拟环境**，不要装进系统 Python：
 
 ```bash
 git clone https://github.com/lizhisunshine1/live_translate.git
 cd live_translate
 
-# 建议用虚拟环境
 python -m venv venv
 venv\Scripts\activate
-
 pip install -r requirements.txt
 ```
 
-> 只打算用免 Key 在线翻译的话，torch 和 transformers 可以不装，
-> 具体见 `requirements.txt` 里的注释。
+装完后的实际位置：
+
+```
+<项目目录>\venv\Scripts\python.exe              解释器
+<项目目录>\venv\Lib\site-packages\              依赖都在这
+```
+
+启动脚本会**自动优先使用**项目里的 `venv\Scripts\python.exe`，不用手动 activate。
+
+**⚠️ 不建虚拟环境会发生什么**
+
+`pip install` 会装到**当前用户目录**，不是 Python 安装目录：
+
+```
+C:\Users\<用户名>\AppData\Roaming\Python\Python311\site-packages\
+```
+
+而这两个目录在 Python 的搜索顺序里，**用户目录排在 Python 安装目录之前**。
+后果是：同一台机器上别的项目装的同名包，会把这里的包盖掉。
+
+> 本项目真实踩过这个坑：`tokenizers` 被其他项目装成 0.23.3，
+> 与 `transformers 4.44` 要求的 `<0.20` 冲突，程序启动即崩，
+> 界面看起来却像「一直卡在加载模型」。详见文末「常见问题」。
+
+**查看依赖当前装在哪：**
+
+```bash
+python -m pip show faster-whisper     # 看 Location 那一行
+```
+
+#### 2.3 只装 CPU 版 torch（省 2GB）
+
+默认 `pip install torch` 会拉 CUDA 版本，约 2.5GB，本项目的 CPU 推理完全用不上：
+
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+```
+
+#### 2.4 不想装 torch / transformers 的最简用法
+
+只用免 Key 在线翻译，可以跳过这两个大包，只要前三个依赖：
+
+```bash
+pip install numpy soundcard faster-whisper
+python main.py --mt free
+```
+
+启动只要 3 秒，不用下 300MB 翻译模型。
 
 ### 3. 下载模型
 
-模型权重不在仓库里（太大），需要单独下载：
+模型权重不在仓库里（太大），需要单独下载到 `<项目目录>\models\`：
 
 ```bash
 python tools/download_models.py
 ```
 
-会把 `whisper-base-en`（识别）和 `opus-mt-en-zh`（翻译）下载到 `models/`。
+下载后的目录结构：
+
+```
+<项目目录>\models\
+├── whisper-base-en\      141MB  识别模型（必需）
+├── opus-mt-en-zh\        301MB  翻译模型（--mt local 必需）
+└── whisper-small-en\     464MB  更准的识别模型（可选）
+```
+
+> 下载脚本会校验文件大小，中断后重跑会跳过已完成的部分。
+> 也可以手动从 HuggingFace 下载 `Systran/faster-whisper-base.en` 和
+> `Helsinki-NLP/opus-mt-en-zh`，按上面的目录名放进去。
 
 ### 4. 启动
 
@@ -330,6 +403,30 @@ python tools/diagnose.py both     同时检查两路
 
 **延迟感觉有 2~3 秒？** 多半是 VAD 把几句话合并了。调整 `app/config.py` 的
 `vad_silence_ms`（默认 300，越小切得越快越碎）。
+
+**卡在「正在加载模型」不动？** 先看命令行窗口有没有报错。最常见的两种原因：
+
+1. **依赖版本冲突**（真实踩过）：`tokenizers` 被其他项目装成了 0.23.3，
+   而本项目用的 `transformers 4.44.2` 要求 `tokenizers >=0.19,<0.20`。
+   两个包混装后 `import tokenizers` 直接抛 `AttributeError`，程序启动即失败。
+
+   检查：
+   ```bash
+   python -m pip show tokenizers transformers
+   python -m pip check          # 列出所有冲突
+   ```
+
+   修复（用虚拟环境是最彻底的解法，见 [2.2 依赖装在哪里](#22-依赖装在哪里重点)）：
+   ```bash
+   python -m pip uninstall -y tokenizers
+   python -m pip install "tokenizers==0.19.1" "transformers>=4.30,<5"
+   ```
+
+2. **依赖装在了两个不同目录**，加载到了旧版本。用 `pip show <包名>` 看
+   `Location` 是否统一在同一个 `site-packages` 下。
+
+除了中文提示，程序还会把完整报错堆栈写到项目根目录的 **`启动错误.log`**，
+排查时直接看这个文件。
 
 更多问题见 [`docs/详细说明.md`](docs/详细说明.md)。
 
