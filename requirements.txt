@@ -1,5 +1,9 @@
 # 实时英文字幕 + 中文翻译 —— 依赖清单
-# 适用 Python 3.10 ~ 3.12（开发环境 3.11.8 / Windows）
+#
+# 平台：仅 Windows 10 / 11（64 位），不支持 macOS / Linux。
+#       系统声音回环采集依赖 WASAPI，词典发音依赖 Windows SAPI，
+#       换平台无法直接运行。
+# Python 3.10 ~ 3.12（开发环境 3.11.8 / Windows）
 #
 # 安装：
 #   pip install -r requirements.txt
